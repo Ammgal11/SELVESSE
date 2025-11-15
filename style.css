@@ -1,0 +1,1436 @@
+/* =========================================
+   1. VARIABLES DE COLOR & BASE
+   ========================================= */
+:root {
+  --crema: #F6EFE7;
+  --rosa-arenado: #E4D1C7;
+  --beige: #C7AFA1;
+  --cafe-sandalo: #6A5248;
+  --espresso: #312724;
+
+  --radius-lg: 18px;
+}
+
+/* Reset suave */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--crema);
+  color: var(--espresso);
+  line-height: 1.6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Todos los section bajan un poquito al hacer scroll a ancla */
+section {
+  scroll-margin-top: 90px;
+}
+
+/* =========================================
+   2. TOPBAR / NAVEGACIÓN
+   ========================================= */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  background-color: rgba(246, 239, 231, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(199, 175, 161, 0.3);
+}
+
+.topbar__logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cafe-sandalo);
+}
+
+.topbar__nav a {
+  margin-left: 18px;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--espresso);
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.topbar__nav a:hover {
+  opacity: 1;
+}
+
+/* =========================================
+   3. HERO
+   ========================================= */
+.hero {
+  min-height: calc(100vh - 70px);
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 40px 10vw 60px;
+}
+
+.hero__content {
+  max-width: 540px;
+}
+
+.hero__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+  color: var(--cafe-sandalo);
+  margin-bottom: 12px;
+}
+
+.hero__title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.8rem;
+  line-height: 1.1;
+  color: var(--espresso);
+  margin: 0 0 18px;
+}
+
+.hero__subtitle {
+  font-size: 1.05rem;
+  max-width: 430px;
+  margin: 0 0 16px;
+}
+
+.hero__microcopy {
+  font-size: 0.9rem;
+  color: #5c4b45;
+  margin: 0 0 26px;
+}
+
+/* Botón principal */
+.btn {
+  display: inline-block;
+  padding: 10px 26px;
+  background-color: var(--espresso);
+  color: var(--crema);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.btn {
+  /* ...lo que ya tienes... */
+  animation: btnAppear 0.7s ease-out 0.2s both;
+}
+
+@keyframes btnAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn:hover {
+  background-color: var(--cafe-sandalo);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* Lado derecho del hero: mockup / tarjeta de colección */
+.hero__image {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero__mockup {
+  background: linear-gradient(135deg, var(--rosa-arenado), var(--beige));
+  padding: 26px 24px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+  max-width: 360px;
+}
+
+.hero__mockup h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  margin: 8px 0 10px;
+  color: var(--espresso);
+}
+
+.hero__mockup p {
+  font-size: 0.95rem;
+  margin: 0;
+  color: #3f312b;
+}
+
+.hero__label {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4b3b33;
+}
+
+/* =========================================
+   SECCIÓN: COLECCIONES
+   ========================================= */
+.colecciones {
+  padding: 80px 10vw;
+}
+
+.colecciones__intro {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 60px;
+}
+
+.colecciones__title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+  color: var(--espresso);
+}
+
+.colecciones__subtitle {
+  font-size: 1.05rem;
+  color: #5c4b45;
+  line-height: 1.6;
+}
+
+/* Grid de tarjetas */
+.colecciones__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+
+/* Tarjeta individual */
+.coleccion-card {
+  background-color: var(--rosa-arenado);
+  padding: 30px 28px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.coleccion-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 55px rgba(0, 0, 0, 0.18);
+}
+
+.coleccion-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  margin: 0 0 12px;
+  color: var(--espresso);
+}
+
+.coleccion-card p {
+  margin: 0 0 18px;
+  color: var(--espresso);
+  font-size: 1rem;
+}
+
+/* Botón de la tarjeta */
+.card-btn {
+  align-self: flex-start;
+  padding: 8px 20px;
+  background-color: var(--espresso);
+  color: var(--crema);
+  text-decoration: none;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.2s ease, transform 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Flechita sutil */
+.card-btn::after {
+  content: "↗";
+  font-size: 0.8rem;
+  margin-left: 6px;
+  opacity: 0;
+  transform: translateX(-4px);
+  display: inline-block;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card-btn:hover {
+  background-color: var(--cafe-sandalo);
+  transform: translateY(-1px);
+}
+
+.card-btn:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .colecciones__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   COLECCIÓN: CÍRCULO DEL DÍA
+   ========================================= */
+.coleccion-dia {
+  padding: 80px 10vw 90px;
+  background-color: #fdf8f3;
+}
+
+.coleccion-dia__intro {
+  max-width: 640px;
+  margin-bottom: 50px;
+}
+
+.coleccion-dia__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--cafe-sandalo);
+  margin-bottom: 8px;
+}
+
+.coleccion-dia__title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.3rem;
+  margin: 0 0 12px;
+  color: var(--espresso);
+}
+
+.coleccion-dia__texto {
+  font-size: 1.02rem;
+  color: #4b3b33;
+  max-width: 560px;
+}
+
+/* Grid de velas */
+.coleccion-dia__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-bottom: 36px;
+}
+
+.vela-card {
+  background-color: #f6efe7;
+  padding: 22px 22px 20px;
+  border-radius: 18px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+@media (max-width: 640px) {
+  .vela-card {
+    padding: 18px 16px 16px;
+    border-radius: 16px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+  }
+
+  .vela-card__title {
+    font-size: 1.3rem;
+  }
+
+  .vela-card__texto {
+    font-size: 0.9rem;
+  }
+}
+
+.vela-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.16);
+}
+
+.vela-card__title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.5rem;
+  margin: 0 0 6px;
+  color: var(--espresso);
+}
+
+.vela-card__tagline {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #7a6760;
+  margin: 0 0 10px;
+}
+
+.vela-card__notas {
+  font-size: 0.9rem;
+  margin: 0 0 10px;
+  color: #4b3b33;
+}
+
+.vela-card__texto {
+  font-size: 0.95rem;
+  color: #3f312b;
+  margin: 0;
+}
+
+/* Claims finales */
+.coleccion-dia__claims {
+  font-size: 0.9rem;
+  color: #7a6760;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+
+.coleccion-dia__claims p {
+  margin: 0;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .coleccion-dia__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   COLECCIÓN: RITUALES DEL ALMA
+   ========================================= */
+.coleccion-alma {
+  padding: 80px 10vw 90px;
+  background-color: #f6efe7; /* un pelín más íntimo */
+}
+
+.coleccion-alma__intro {
+  max-width: 640px;
+  margin-bottom: 50px;
+}
+
+.coleccion-alma__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--cafe-sandalo);
+  margin-bottom: 8px;
+}
+
+.coleccion-alma__title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.3rem;
+  margin: 0 0 12px;
+  color: var(--espresso);
+}
+
+.coleccion-alma__texto {
+  font-size: 1.02rem;
+  color: #4b3b33;
+  max-width: 560px;
+}
+
+/* Reutilizamos .vela-card, .vela-card__title, etc. */
+/* Solo ajustamos el grid y claims para esta sección */
+
+.coleccion-alma__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-bottom: 34px;
+}
+
+.coleccion-alma__claims {
+  font-size: 0.9rem;
+  color: #7a6760;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.coleccion-alma__claims p {
+  margin: 0;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .coleccion-alma__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   COLECCIÓN: CARICIAS DE LUZ
+   ========================================= */
+.coleccion-luz {
+  padding: 80px 10vw 90px;
+  background-color: #fdf8f3;
+}
+
+.coleccion-luz__intro {
+  max-width: 640px;
+  margin-bottom: 50px;
+}
+
+.coleccion-luz__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--cafe-sandalo);
+  margin-bottom: 8px;
+}
+
+.coleccion-luz__title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.3rem;
+  margin: 0 0 12px;
+  color: var(--espresso);
+}
+
+.coleccion-luz__texto {
+  font-size: 1.02rem;
+  color: #4b3b33;
+  max-width: 560px;
+}
+
+/* Grid de velas (reutilizamos .vela-card) */
+.coleccion-luz__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-bottom: 34px;
+}
+
+.coleccion-luz__claims {
+  font-size: 0.9rem;
+  color: #7a6760;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.coleccion-luz__claims p {
+  margin: 0;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .coleccion-luz__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.colecciones {
+  padding: 70px 24px 75px; /* 24px laterales en todas las pantallas */
+}
+
+.coleccion-dia,
+.coleccion-alma,
+.coleccion-luz {
+  padding: 70px 24px 75px;
+}
+
+/* =========================================
+   SECCIÓN: SOBRE SELVESSE
+   ========================================= */
+.sobre {
+  padding: 70px 10vw 75px;
+  background-color: #f8f1ea;
+}
+
+.sobre__layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.sobre__title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.4rem;
+  margin-bottom: 14px;
+  color: var(--espresso);
+}
+
+.sobre__parrafo {
+  font-size: 1.02rem;
+  color: #4b3b33;
+  margin-bottom: 16px;
+  max-width: 560px;
+}
+
+/* Bloques laterales */
+.sobre__bloques {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sobre-card {
+  background-color: rgba(228, 209, 199, 0.7); /* rosa-arenado suave */
+  padding: 18px 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+}
+
+.sobre-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.3rem;
+  margin: 0 0 6px;
+  color: var(--espresso);
+}
+
+.sobre-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #3f312b;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sobre__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre {
+    padding: 70px 18px;
+  }
+}
+
+/* =========================================
+   SECCIÓN: CONTACTO
+   ========================================= */
+.contacto {
+  padding: 70px 10vw 80px;
+  background-color: var(--crema);
+}
+
+.contacto__contenedor {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contacto__title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.3rem;
+  margin-bottom: 14px;
+  color: var(--espresso);
+}
+
+.contacto__parrafo {
+  font-size: 1.02rem;
+  color: #4b3b33;
+  margin-bottom: 12px;
+  max-width: 520px;
+}
+
+/* Formulario */
+.contacto__form {
+  background-color: #f8f1ea;
+  padding: 26px 24px 24px;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #3f312b;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d4c1b7;
+  font-size: 0.95rem;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #fdf8f3;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+  border-color: var(--cafe-sandalo);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(106, 82, 72, 0.15);
+  background-color: #fffaf5;
+}
+
+.contacto__btn {
+  margin-top: 6px;
+  width: 100%;
+  text-align: center;
+}
+
+.contacto__nota {
+  font-size: 0.8rem;
+  color: #7a6760;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .contacto__contenedor {
+    grid-template-columns: 1fr;
+  }
+
+  .contacto {
+    padding: 70px 18px 80px;
+  }
+
+  .contacto__form {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+/* Redes sociales premium */
+.contacto__social {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(49, 39, 36, 0.12);
+}
+
+.contacto__social-text {
+  font-size: 0.9rem;
+  color: #4b3b33;
+  margin-bottom: 12px;
+}
+
+/* Grid de filas de contacto */
+.contacto__social-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* Ítems: cada fila (correo, whatsapp, insta) */
+.contacto__social-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background-color: rgba(253, 248, 243, 0.9);
+  border: 1px solid rgba(212, 193, 183, 0.6);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.contacto__social-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.contacto__social-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #7a6760;
+}
+
+.contacto__social-link {
+  font-size: 0.9rem;
+  color: var(--cafe-sandalo);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.contacto__social-link:hover {
+  color: var(--espresso);
+  transform: translateY(-1px);
+}
+
+/* En pantallas mayores, dos columnas suaves */
+@media (min-width: 900px) {
+  .contacto__social-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   4. FOOTER
+   ========================================= */
+.footer {
+  padding: 18px 24px 26px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #7a6760;
+  border-top: 1px solid rgba(199, 175, 161, 0.4);
+}
+
+/* =========================================
+   5. RESPONSIVE
+   ========================================= */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 32px 20px 48px;
+    text-align: left;
+  }
+
+  .hero__image {
+    justify-content: flex-start;
+    margin-top: 12px;
+  }
+
+  .hero__mockup {
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   TOPBAR / NAVEGACIÓN
+   ========================================= */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  background-color: rgba(246, 239, 231, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(199, 175, 161, 0.3);
+}
+
+.topbar__logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cafe-sandalo);
+}
+
+/* Navegación en escritorio */
+.topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.topbar__nav a {
+  position: relative;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--espresso);
+  opacity: 0.8;
+  padding-bottom: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.topbar__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1px;
+  background-color: var(--espresso);
+  transition: width 0.25s ease;
+}
+
+.topbar__nav a:hover {
+  opacity: 1;
+}
+
+.topbar__nav a:hover::after {
+  width: 100%;
+}
+
+/* Botón hamburguesa (oculto en escritorio) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--espresso);
+  border-radius: 999px;
+  margin: 4px 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* =========================================
+   VERSIÓN MÓVIL DEL MENÚ
+   ========================================= */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 10px 16px;
+  }
+
+  .topbar__logo {
+    font-size: 1.2rem;
+  }
+
+  /* Mostrar hamburguesa en móvil */
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  /* Navegación como panel deslizante */
+  .topbar__nav {
+    position: fixed;
+    top: 56px; /* justo debajo del header */
+    left: 0;
+    right: 0;
+    background-color: rgba(246, 239, 231, 0.98);
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-bottom: 1px solid rgba(199, 175, 161, 0.4);
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    z-index: 40;
+  }
+
+  .topbar__nav a {
+    font-size: 0.9rem;
+    padding: 6px 0;
+  }
+
+  /* Cuando el menú está abierto */
+  .topbar.topbar--open .topbar__nav {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Animación icono hamburguesa → cruz */
+  .topbar.topbar--open .menu-toggle span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .topbar.topbar--open .menu-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .topbar.topbar--open .menu-toggle span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+}
+
+/* Evitar scroll del body cuando el menú está abierto (móvil) */
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* =========================================
+   EFECTO SCROLL REVEAL SUAVE
+   ========================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  /* ...lo que ya tienes... */
+
+  .colecciones__title,
+  .coleccion-dia__title,
+  .coleccion-alma__title,
+  .coleccion-luz__title,
+  .sobre__title,
+  .contacto__title {
+    font-size: 1.9rem;
+  }
+
+  .coleccion-dia__texto,
+  .coleccion-alma__texto,
+  .coleccion-luz__texto,
+  .sobre__parrafo,
+  .contacto__parrafo {
+    font-size: 0.94rem;
+  }
+}
+
+/* Ajuste de márgenes/paddings en móvil */
+@media (max-width: 768px) {
+  .hero,
+  .colecciones,
+  .coleccion-dia,
+  .coleccion-alma,
+  .coleccion-luz,
+  .sobre,
+  .contacto {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ===== Ajuste de márgenes/padding en móvil ===== */
+@media (max-width: 768px) {
+  /* Hero más pegado a los lados */
+  .hero {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* Secciones de colecciones y demás */
+  .colecciones,
+  .coleccion-dia,
+  .coleccion-alma,
+  .coleccion-luz,
+  .sobre,
+  .contacto {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   PÁGINA DE PRODUCTO
+   ========================================= */
+
+.producto {
+  padding: 70px 10vw 80px;
+  background-color: var(--crema);
+}
+
+/* HERO PRODUCTO */
+.producto-hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 50px;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.producto__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--cafe-sandalo);
+  margin-bottom: 10px;
+}
+
+.producto__title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.8rem;
+  line-height: 1.1;
+  color: var(--espresso);
+  margin: 0 0 16px;
+}
+
+.producto__frase {
+  font-size: 1.05rem;
+  color: #4b3b33;
+  margin: 0 0 12px;
+}
+
+.producto__resumen {
+  font-size: 0.98rem;
+  color: #5c4b45;
+  margin: 0 0 18px;
+  max-width: 520px;
+}
+
+.producto__precio-bloque {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-bottom: 12px;
+}
+
+.producto__precio {
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--espresso);
+}
+
+.producto__btn {
+  /* reutiliza .btn, solo ajustamos si hace falta */
+}
+
+.producto__notas-lista {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.9rem;
+  color: #7a6760;
+}
+
+.producto__notas-lista li::before {
+  content: "• ";
+}
+
+/* Lado imagen / mockup */
+.producto-hero__imagen {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.producto-hero__mockup {
+  background: linear-gradient(135deg, var(--rosa-arenado), var(--beige));
+  padding: 26px 24px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+  max-width: 360px;
+}
+
+.producto-hero__label {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4b3b33;
+  margin-bottom: 8px;
+}
+
+.producto-hero__mockup-nombre {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  margin: 0;
+  color: var(--espresso);
+}
+
+/* SECCIONES INFERIORES */
+.producto-descripcion,
+.producto-detalles,
+.producto-ritual,
+.producto-cuidado,
+.producto-envios {
+  max-width: 720px;
+  margin: 0 auto 40px;
+}
+
+.producto-descripcion h2,
+.producto-ritual h2,
+.producto-cuidado h2,
+.producto-envios h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: var(--espresso);
+}
+
+.producto-descripcion p,
+.producto-ritual p,
+.producto-envios p,
+.producto-cuidado p {
+  font-size: 0.98rem;
+  color: #4b3b33;
+  margin-bottom: 10px;
+}
+
+/* Detalles en dos columnas */
+.producto-detalles {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.producto-detalles__bloque h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.4rem;
+  margin: 0 0 8px;
+  color: var(--espresso);
+}
+
+.producto-detalles__bloque p,
+.producto-detalles__bloque li {
+  font-size: 0.95rem;
+  color: #4b3b33;
+}
+
+.producto-detalles__bloque ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* Listas ritual/cuidado */
+.producto-ritual ol,
+.producto-cuidado ul {
+  padding-left: 18px;
+  font-size: 0.95rem;
+  color: #4b3b33;
+}
+
+.producto-ritual li,
+.producto-cuidado li {
+  margin-bottom: 6px;
+}
+
+/* RESPONSIVE PRODUCTO */
+@media (max-width: 900px) {
+  .producto {
+    padding: 60px 18px 70px;
+  }
+
+  .producto-hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .producto-hero__imagen {
+    justify-content: flex-start;
+  }
+
+  .producto__title {
+    font-size: 2.2rem;
+  }
+
+  .producto-detalles {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .producto-descripcion,
+  .producto-detalles,
+  .producto-ritual,
+  .producto-cuidado,
+  .producto-envios {
+    margin-bottom: 32px;
+  }
+}
+
+.vela-card__imagen {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.vela-card__imagen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Ajuste de tamaño para las imágenes de las tarjetas de velas */
+.vela-card__imagen {
+  width: 100%;
+  max-height: 220px;        /* altura máxima de la foto en la tarjeta */
+  border-radius: 14px;
+  margin-bottom: 10px;
+  overflow: hidden;         /* recorta lo que sobresale */
+}
+
+.vela-card__imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* recorta la imagen para que se vea bonita */
+}
+
+.producto-hero__imagen {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.producto-hero__foto {
+  display: block;
+  width: 100%;
+  max-width: 380px;        /* limita el ancho máximo */
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+}
+/* =========================================
+   CARRITO · BOTÓN EN TOPBAR
+   ========================================= */
+
+.cart-toggle {
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--espresso);
+  opacity: 0.85;
+  cursor: pointer;
+  padding: 0;
+  padding-bottom: 2px;
+  position: relative;
+}
+
+.cart-toggle:hover {
+  opacity: 1;
+}
+
+/* =========================================
+   CARRITO · PANEL LATERAL
+   ========================================= */
+
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 80;
+}
+
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(360px, 100%);
+  height: 100vh;
+  background: #fdf8f3;
+  box-shadow: -12px 0 45px rgba(0, 0, 0, 0.18);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 20px;
+}
+
+.cart-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.cart-panel__header h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  margin: 0;
+  color: var(--espresso);
+}
+
+.cart-panel__close {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--espresso);
+}
+
+.cart-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 2px 10px;
+}
+
+.cart-panel__empty {
+  font-size: 0.95rem;
+  color: #7a6760;
+}
+
+.cart-panel__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cart-panel__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(199, 175, 161, 0.4);
+  font-size: 0.95rem;
+  color: #3f312b;
+}
+
+.cart-panel__item-nombre {
+  max-width: 65%;
+}
+
+.cart-panel__item-cantidad {
+  font-size: 0.85rem;
+  color: #7a6760;
+}
+
+.cart-panel__item-precio {
+  font-weight: 500;
+}
+
+.cart-panel__footer {
+  border-top: 1px solid rgba(199, 175, 161, 0.4);
+  padding-top: 10px;
+  font-size: 0.9rem;
+}
+
+.cart-panel__total {
+  margin: 0 0 6px;
+  color: var(--espresso);
+}
+
+.cart-panel__note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #7a6760;
+}
+
+/* Estados abiertos */
+.cart-overlay.cart-overlay--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cart-panel.cart-panel--open {
+  transform: translateX(0);
+}

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selvesse · Una pausa, un susurro, una vela</title>
+
+  <!-- Favicon -->
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Tipografías: Cormorant Garamond (headings) + Inter (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- NAV (por ahora muy simple) -->
+  <header class="topbar">
+  <div class="topbar__logo">Selvesse</div>
+
+  <!-- Botón hamburguesa (solo se verá en móvil) -->
+  <button class="menu-toggle" aria-label="Abrir o cerrar menú">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="topbar__nav">
+  <a href="#inicio">Inicio</a>
+  <a href="#colecciones">Colecciones</a>
+  <a href="#sobre">Sobre Selvesse</a>
+  <a href="#contacto">Contacto</a>
+  <a href="faq-envios.html">Guía & preguntas</a>
+  <button type="button" class="cart-toggle">
+    Carrito (<span id="cart-count">0</span>)
+  </button>
+</nav>
+</header>
+
+  <!-- HERO -->
+  <main id="inicio">
+    <section class="hero reveal">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Casa de velas artesanales</p>
+        <h1 class="hero__title">Una pausa, un susurro, una vela.</h1>
+        <p class="hero__subtitle">
+          Aromas artesanales creados para envolver tus espacios y acompañar tus rituales íntimos.
+        </p>
+        <p class="hero__microcopy">
+          Cera de coco + soja, aceites esenciales puros, envases sostenibles.
+        </p>
+        <a href="#colecciones" class="btn">Explorar Selvesse</a>
+      </div>
+
+      <div class="hero__image">
+        <!-- Más adelante aquí puedes poner una foto real -->
+        <div class="hero__mockup">
+          <span class="hero__label">Colección · Círculo del Día</span>
+          <h2>Pequeños rituales para volver a ti.</h2>
+          <p>Aromas que acompañan tus ciclos: despertar, respirar, descansar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= -->
+<!-- SECCIÓN: COLECCIONES -->
+<!-- ======================= -->
+<section id="colecciones" class="colecciones reveal">
+  <div class="colecciones__intro">
+    <h2 class="colecciones__title">Colecciones</h2>
+    <p class="colecciones__subtitle">
+      Aromas creados para acompañar tus ciclos, tus espacios y tu manera íntima de sentir.
+    </p>
+  </div>
+
+  <div class="colecciones__grid">
+
+    <!-- Círculo del Día -->
+    <div class="coleccion-card">
+      <h3>Círculo del Día</h3>
+      <p>Aromas que acompañan tu ritmo natural: despertar, respirar, descansar.</p>
+      <a href="#coleccion-dia" class="card-btn">Ver colección</a>
+    </div>
+
+    <!-- Rituales del Alma -->
+    <div class="coleccion-card">
+      <h3>Rituales del Alma</h3>
+      <p>Sensaciones que susurran al interior y abren espacio a lo emocional.</p>
+      <a href="#coleccion-alma" class="card-btn">Ver colección</a>
+    </div>
+
+    <!-- Caricias de Luz -->
+    <div class="coleccion-card">
+      <h3>Caricias de Luz</h3>
+      <p>Velas de masaje que despiertan el tacto y se vuelven presencia.</p>
+      <a href="#coleccion-luz" class="card-btn">Ver colección</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================= -->
+<!-- COLECCIÓN: CÍRCULO DEL DÍA -->
+<!-- ======================= -->
+<section id="coleccion-dia" class="coleccion-dia reveal">
+  <div class="coleccion-dia__intro">
+    <p class="coleccion-dia__eyebrow">Colección · Círculo del Día</p>
+    <h2 class="coleccion-dia__title">Aromas que acompañan tu ritmo natural.</h2>
+    <p class="coleccion-dia__texto">
+      Una colección pensada para sostenerte en cada fase del día. Aromas que despiertan, equilibran o suavizan tu
+      energía, invitándote a crear pequeños rituales que te devuelven presencia.
+    </p>
+  </div>
+
+  <div class="coleccion-dia__grid">
+
+  <!-- Alba Serena -->
+  <article class="vela-card">
+    <h3 class="vela-card__title">Alba Serena</h3>
+    <p class="vela-card__tagline">Energizante y fresca</p>
+    <p class="vela-card__notas"><strong>Notas:</strong> lavanda suave, naranja dulce, menta.</p>
+    <p class="vela-card__texto">
+      Un despertar luminoso. Alba Serena refresca tus sentidos y abre espacio para empezar ligero,
+      con un aliento suave de energía clara.
+    </p>
+    <a href="producto-alba-serena.html" class="card-btn">Ver detalles de la vela</a>
+  </article>
+
+  <!-- Centro Vivo -->
+  <article class="vela-card">
+    <h3 class="vela-card__title">Centro Vivo</h3>
+    <p class="vela-card__tagline">Calma y equilibrio</p>
+    <p class="vela-card__notas"><strong>Notas:</strong> lavanda suave, té verde, jazmín.</p>
+    <p class="vela-card__texto">
+      Un respiro templado en mitad del día. Centro Vivo acompasa tu ritmo y te invita a volver
+      a ese punto donde todo se siente en balance.
+    </p>
+    <a href="producto-centro-vivo.html" class="card-btn">Ver detalles de la vela</a>
+  </article>
+
+  <!-- Noche Serena -->
+  <article class="vela-card">
+    <h3 class="vela-card__title">Noche Serena</h3>
+    <p class="vela-card__tagline">Cálida y reconfortante</p>
+    <p class="vela-card__notas"><strong>Notas:</strong> vainilla cremosa, rosa aterciopelada, sándalo.</p>
+    <p class="vela-card__texto">
+      El abrazo que cierra el día. Noche Serena envuelve tus espacios con una calidez profunda
+      y una suavidad que invita al descanso.
+    </p>
+    <a href="producto-noche-serena.html" class="card-btn">Ver detalles de la vela</a>
+  </article>
+
+</div>
+
+  <div class="coleccion-dia__claims">
+    <p>“Aromas que acompañan tus ciclos.”</p>
+    <p>“Un ritual para cada momento del día.”</p>
+    <p>“Despierta, respira, descansa. A tu ritmo.”</p>
+  </div>
+</section>
+
+<!-- ======================= -->
+<!-- COLECCIÓN: RITUALES DEL ALMA -->
+<!-- ======================= -->
+<section id="coleccion-alma" class="coleccion-alma reveal">
+  <div class="coleccion-alma__intro">
+    <p class="coleccion-alma__eyebrow">Colección · Rituales del Alma</p>
+    <h2 class="coleccion-alma__title">Sensaciones que susurran al interior.</h2>
+    <p class="coleccion-alma__texto">
+      Una colección creada para quienes escuchan lo que sienten. Aromas delicados y emocionales 
+      que abren un espacio íntimo, sutil y profundo para conectar contigo.
+    </p>
+  </div>
+
+  <div class="coleccion-alma__grid">
+
+  <!-- Susurro de Flor -->
+  <article class="vela-card">
+    <h3 class="vela-card__title">Susurro de Flor</h3>
+    <p class="vela-card__tagline">Delicado y femenino</p>
+    <p class="vela-card__notas">
+      <strong>Notas:</strong> rosa aterciopelada, peonía, té blanco.
+    </p>
+    <p class="vela-card__texto">
+      Una caricia floral. Susurro de Flor despierta la suavidad que vive en ti y la extiende por tu espacio 
+      con elegancia silenciosa.
+    </p>
+    <a href="producto-susurro-de-flor.html" class="card-btn">Ver detalles de la vela</a>
+  </article>
+
+  <!-- Bruma de Miel -->
+  <article class="vela-card">
+    <h3 class="vela-card__title">Bruma de Miel</h3>
+    <p class="vela-card__tagline">Dulce y envolvente</p>
+    <p class="vela-card__notas">
+      <strong>Notas:</strong> vainilla cremosa, miel, flor de azahar.
+    </p>
+    <p class="vela-card__texto">
+      Un abrazo tibio que se derrite lento. Bruma de Miel te envuelve con una dulzura que reconforta 
+      y calma sin saturar.
+    </p>
+    <a href="producto-bruma-de-miel.html" class="card-btn">Ver detalles de la vela</a>
+  </article>
+
+  <!-- Lienzo de Luna -->
+  <article class="vela-card">
+    <h3 class="vela-card__title">Lienzo de Luna</h3>
+    <p class="vela-card__tagline">Misteriosa y elegante</p>
+    <p class="vela-card__notas">
+      <strong>Notas:</strong> rosa aterciopelada, lirio nocturno, almizcle suave.
+    </p>
+    <p class="vela-card__texto">
+      La quietud de la noche hecha aroma. Lienzo de Luna deja en el aire una presencia sutil y profunda, 
+      como una historia que se cuenta despacio.
+    </p>
+    <a href="producto-lienzo-de-luna.html" class="card-btn">Ver detalles de la vela</a>
+  </article>
+
+</div>
+
+  <div class="coleccion-alma__claims">
+    <p>“Aromas que hablan en voz baja.”</p>
+    <p>“Para sentir lo que apenas susurra tu alma.”</p>
+    <p>“Una pausa para lo emocional.”</p>
+  </div>
+</section>
+
+<!-- ======================= -->
+<!-- COLECCIÓN: CARICIAS DE LUZ -->
+<!-- ======================= -->
+<section id="coleccion-luz" class="coleccion-luz reveal">
+  <div class="coleccion-luz__intro">
+    <p class="coleccion-luz__eyebrow">Colección · Caricias de Luz</p>
+    <h2 class="coleccion-luz__title">Velas de masaje que despiertan el tacto.</h2>
+    <p class="coleccion-luz__texto">
+      Creadas para derretirse sobre tu piel y convertir el tacto en ritual. 
+      Caricias suaves, cálidas y profundas que se vuelven presencia, conexión y pausa.
+    </p>
+  </div>
+
+  <div class="coleccion-luz__grid">
+
+  <!-- Tacto de Seda -->
+  <article class="vela-card">
+    <h3 class="vela-card__title">Tacto de Seda</h3>
+    <p class="vela-card__tagline">Suave y sensual</p>
+    <p class="vela-card__notas">
+      <strong>Notas:</strong> vainilla cremosa, flor de azahar, miel.
+    </p>
+    <p class="vela-card__texto">
+      Una suavidad que desliza. Tacto de Seda invita a una sensualidad cálida y ligera 
+      que se siente natural en la piel.
+    </p>
+    <a href="producto-tacto-de-seda.html" class="card-btn">Ver detalles de la vela</a>
+  </article>
+
+  <!-- Alma Serena -->
+  <article class="vela-card">
+    <h3 class="vela-card__title">Alma Serena</h3>
+    <p class="vela-card__tagline">Relajante profundo</p>
+    <p class="vela-card__notas">
+      <strong>Notas:</strong> lavanda suave, bergamota, sándalo.
+    </p>
+    <p class="vela-card__texto">
+      Respira hondo. Alma Serena transforma la piel en refugio y el instante en descanso profundo.
+    </p>
+    <a href="producto-alma-serena-masaje.html" class="card-btn">Ver detalles de la vela</a>
+  </article>
+
+  <!-- Lumbre de Rosa -->
+  <article class="vela-card">
+    <h3 class="vela-card__title">Lumbre de Rosa</h3>
+    <p class="vela-card__tagline">Romántica y conectiva</p>
+    <p class="vela-card__notas">
+      <strong>Notas:</strong> rosa aterciopelada, ylang-ylang, vainilla suave.
+    </p>
+    <p class="vela-card__texto">
+      Una calidez que une. Lumbre de Rosa enciende lo íntimo y lo compartido 
+      con un aroma romántico y envolvente.
+    </p>
+    <a href="producto-lumbre-de-rosa.html" class="card-btn">Ver detalles de la vela</a>
+  </article>
+
+</div>
+
+  <div class="coleccion-luz__claims">
+    <p>“La luz que toca.”</p>
+    <p>“Calidez que se siente.”</p>
+    <p>“Rituales que empiezan en la piel.”</p>
+  </div>
+</section>
+
+<!-- ======================= -->
+<!-- SECCIÓN: SOBRE SELVESSE -->
+<!-- ======================= -->
+<section id="sobre" class="sobre reveal">
+  <div class="sobre__layout">
+    
+    <div class="sobre__texto-principal">
+      <h2 class="sobre__title">Sobre Selvesse</h2>
+      <p class="sobre__parrafo">
+        Selvesse es un refugio sensorial donde cada aroma invita a volver a ti. 
+        Un espacio cálido, suave y profundamente humano, inspirado en la elegancia de las casas perfumistas.
+      </p>
+      <p class="sobre__parrafo">
+        Cada vela se piensa como un pequeño ritual: encenderla, respirar, hacer una pausa. 
+        No se trata solo de perfumar un espacio, sino de acompañar momentos íntimos, silencios y presencias.
+      </p>
+    </div>
+
+    <div class="sobre__bloques">
+      <div class="sobre-card">
+        <h3>Esencia</h3>
+        <p>
+          Íntima, elegante, sensorial. Selvesse habla en voz baja, 
+          sin exageraciones, invitando a habitar el espacio con intención.
+        </p>
+      </div>
+
+      <div class="sobre-card">
+        <h3>Materia</h3>
+        <p>
+          Cera de coco y soja, mezclas aromáticas cuidadas y envases pensados para permanecer. 
+          Luces que acompañan, no que invaden.
+        </p>
+      </div>
+
+      <div class="sobre-card">
+        <h3>Ritual</h3>
+        <p>
+          Una vela, una pausa, un susurro de aroma. 
+          Pequeños gestos que convierten la casa en refugio y el instante en presencia.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <!-- Más secciones vendrán después:
+         - Colecciones
+         - Sobre Selvesse
+         - Contacto
+    -->
+  </main>
+
+  <!-- ======================= -->
+<!-- SECCIÓN: CONTACTO -->
+<!-- ======================= -->
+<section id="contacto" class="contacto reveal">
+  <div class="contacto__contenedor">
+
+    <div class="contacto__texto">
+      <h2 class="contacto__title">Hablemos de tu ritual.</h2>
+      <p class="contacto__parrafo">
+        Si quieres que te acompañe a elegir un aroma, crear un ritual a medida
+        o simplemente tienes dudas, puedes escribirme aquí.
+      </p>
+      <p class="contacto__parrafo">
+        Responderé con calma y presencia, como se responden las cosas importantes.
+      </p>
+    </div>
+
+    <form class="contacto__form">
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Tu nombre completo" required />
+      </div>
+
+      <div class="campo">
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" placeholder="tucorreo@mail.com" required />
+      </div>
+
+      <div class="campo">
+        <label for="tema">¿Sobre qué te gustaría hablar?</label>
+        <select id="tema" name="tema">
+          <option value="">Elige una opción</option>
+          <option value="colecciones">Dudas sobre las colecciones</option>
+          <option value="rituales">Crear un ritual a medida</option>
+          <option value="regalos">Ideas para regalo</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cuéntame lo que necesites..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn contacto__btn">Enviar mensaje</button>
+
+      <p class="contacto__nota">
+  Tu mensaje llegará a un buzón cuidado. No compartiré tus datos con terceros.
+  Si lo prefieres, puedes leer también la 
+  <a href="faq-envios.html">guía & preguntas frecuentes</a>.
+</p>
+
+<div class="contacto__social">
+  <p class="contacto__social-text">
+    También puedes encontrarme en otros espacios:
+  </p>
+
+  <div class="contacto__social-grid">
+
+    <div class="contacto__social-item">
+      <span class="contacto__social-label">Correo</span>
+      <a class="contacto__social-link" href="mailto:tuemail@correo.com" target="_blank">
+        selvesse@gmail.com
+      </a>
+    </div>
+
+    <div class="contacto__social-item">
+      <span class="contacto__social-label">WhatsApp</span>
+      <a class="contacto__social-link" href="https://wa.me/000000000000" target="_blank">
+        623 42 79 26
+      </a>
+    </div>
+
+    <div class="contacto__social-item">
+      <span class="contacto__social-label">Instagram</span>
+      <a class="contacto__social-link" href="https://www.instagram.com/tuusuario" target="_blank">
+        @Selvesse
+      </a>
+    </div>
+
+  </div>
+</div>
+
+    </form>
+
+  </div>
+</section>
+
+  <footer class="footer">
+    <p>© 2025 Selvesse · Aromas para volver a ti</p>
+  </footer>
+    <script src="main.js"></script>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-panel__header">
+    <h2>Tu carrito</h2>
+    <button type="button" class="cart-panel__close" aria-label="Cerrar carrito">&times;</button>
+  </div>
+
+  <div class="cart-panel__body">
+    <p class="cart-panel__empty">Tu carrito está vacío.</p>
+    <ul class="cart-panel__list" id="cart-items"></ul>
+  </div>
+
+  <div class="cart-panel__footer">
+    <p class="cart-panel__total">
+      Total aproximado: <span id="cart-total">0,00 €</span>
+    </p>
+    <p class="cart-panel__note">
+      Este es un proyecto de portafolio. No se realiza compra real.
+    </p>
+  </div>
+</aside>
+</body>
+</html>
+
+</body>
+</html>
